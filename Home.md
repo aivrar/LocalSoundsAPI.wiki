@@ -1,156 +1,67 @@
 # LocalSoundsAPI Wiki
 
-**One-page quick guide** (everything you need is here + the README)
+LocalSoundsAPI is a fully portable, local AI audio studio for Windows. It includes text-to-speech, voice cloning, transcription, music and sound-effect generation, video production, and a local API.
 
-### Download
-[Latest Release – Portable LocalSoundsAPI - Fully Offline](https://github.com/rookiemann/LocalSoundsAPI/releases/latest)
+## Current Release
 
-### How to run
-1. Download and unzip the file anywhere normal (Desktop, Downloads, USB drive, etc.).
-2. Double-click **LocalSoundsAPI-Single.bat** (or **-Multi.bat** for parallel runs).
-3. First run: it auto-downloads the models (~8–12 GB, takes 10–40 min). Just wait.
-4. When you see “Running on http://127.0.0.1:5006” → open that link in your browser.
-5. Done — start generating!
+**[LocalSoundsAPI v1.1 - One-Click Installer](https://github.com/aivrar/LocalSoundsAPI/releases/tag/v1.1)**
 
-Everything else (features, engines, tips) is already explained in the main [README](../../blob/main/README.md).
+The `v1.1` source release adds automatic first-time setup. The portable Python and audio-tool dependency bundle remains on [`v1.0`](https://github.com/aivrar/LocalSoundsAPI/releases/tag/v1.0); the installer finds that compatible bundle automatically.
 
-Check the config.py file for troubleshooting tips, configurations and key set ups.
+## One-Click Installation
 
-```
-# config.py
-from pathlib import Path
-import os
-import torch
+### Requirements
 
-APP_ROOT = Path(__file__).parent.resolve()
+- 64-bit Windows 10 or Windows 11
+- About 2.1 GB for the initial dependency download
+- Additional storage for AI models as you install them
+- No administrator rights, system Python, or preinstalled 7-Zip required
 
-VOICE_DIR   = APP_ROOT / "voices" # The app's directory for your referance voices
-OUTPUT_DIR  = APP_ROOT / "output_tts" # The app's work directory, can get cluttered up watch out.
-DELETE_OUTPUT_ON_STARTUP = True # Empty the app's work directory on each start up, stays clean
+### Setup
 
-# The following bin items you may already have installed somewhere, you can connect directly here.
-FFMPEG_BIN = APP_ROOT / "bin" / "ffmpeg" / "bin" # All modules need this
-RUBBERBAND_BIN = APP_ROOT / "bin" / "rubberband" # This is for adjusting pitch on TTS gens that have altered speeds
-ESPEAK_DIR = APP_ROOT / "bin" / "espeak-ng" # Kokoro TTS needs this
+1. Clone the repository or download and extract the `v1.1` source archive.
+2. Double-click **`install.bat`**.
+3. Wait while setup downloads, verifies, and extracts the portable environment.
+4. The LocalSoundsAPI Launcher opens automatically.
+5. Download the AI models you want from the Launcher's **Models & Tools** tab, or let each engine download its model on first use.
 
+You can also double-click **`launcher.bat`** on a fresh clone. It detects missing dependencies and starts the one-click installer automatically.
 
-#WHISPER_PATH = APP_ROOT / "models" / "base.en.pt" # fast, ~1.5 GB VRAM - use this one for the GPU poors
-WHISPER_PATH = APP_ROOT / "models" / "medium.en.pt" # best quality, ~5 GB VRAM
-# WHISPER_PATH = APP_ROOT / "models" / "large-v3.pt" # ~10 GB VRAM of overkill
+## What the Installer Does
 
-# XTTS v2 TTS model path here
-MODEL_PATH  = APP_ROOT / "models" / "XTTS-v2"
+- Finds the newest GitHub release containing both required dependency assets
+- Downloads `portable-python-env-v1.7z` and `bin.zip`
+- Verifies the SHA-256 digest GitHub publishes for each asset
+- Resumes interrupted downloads when possible
+- Extracts the portable Python environment into `python/`
+- Installs FFmpeg, RubberBand, and eSpeak-ng under `bin/`
+- Leaves the operating system and system Python untouched
 
-# Fish Speech TTS paths
-FISH_REPO_DIR = Path(os.getenv("FISH_REPO_DIR", APP_ROOT / "fish-speech"))
-FISH_MODEL_DIR = Path(os.getenv("FISH_MODEL_DIR", APP_ROOT / "models" / "fish-speech"))
-FISH_TEXT2SEM_DIR  = FISH_MODEL_DIR
-FISH_DAC_CKPT      = FISH_MODEL_DIR / "codec.pth"
+The optional `lib.zip` and `triton.zip` files on `v1.0` are troubleshooting packages, not standard installation requirements.
 
-#Kokoro TTS model paths, MUST have ESPEAK_DIR = APP_ROOT / "bin" / "espeak-ng" connected.
-KOKORO_MODEL_DIR = APP_ROOT / "models" / "kokoro-82m"
-DLL_PATH = ESPEAK_DIR / "libespeak-ng.dll"
-DATA_DIR = ESPEAK_DIR / "espeak-ng-data"
+## Starting LocalSoundsAPI
 
-# LocalSoundsAPI save directory
-PROJECTS_OUTPUT = APP_ROOT / "projects_output"
+- **Launcher GUI:** `launcher.bat`
+- **Simple single instance:** `(portable) LocalSoundsAPI-Single.bat`
+- **Multiple command-line instances:** `(portable) LocalSoundsAPI-Multi.bat`
 
-# The local llama cpp needs to be hardcoded to LLM_DEVICE on start up 
-# to which device to go to. Can be "cpu" for CPU.
-LLM_DEVICE = "0" 
-# LLM_DIRECTORY wherever you keep your .gguf models. 
-# I have this set to my LM Studio drive because my .ggufs are there.
-LLM_DIRECTORY = r"E:\LL STUDIO" 
+The default single-instance address is [http://127.0.0.1:5006](http://127.0.0.1:5006).
 
-# This is the default API endpoint for LM Studio, change as needed.
-LMSTUDIO_API_BASE = "http://127.0.0.1:1234/v1"
+## Updating an Existing Checkout
 
-# path resolver for loading models, use this for universal paths, 
-# Linux & MAC may need to fiddle with this here and maybe use it in the app.
-def resolve_device(device_input):
-    if device_input is None:
-        return "cuda:0" if torch.cuda.is_available() else "cpu"
-
-    inp = str(device_input).strip().lower()
-    if inp == "cpu":
-        return "cpu"
-
-    if inp.startswith("cuda:"):
-        return inp
-    try:
-        idx = int(inp)
-        if idx >= 0 and torch.cuda.is_available():
-            if idx < torch.cuda.device_count():
-                return f"cuda:{idx}"
-            else:
-                print(f"[resolve_device] GPU {idx} out of range → using 0")
-                return "cuda:0"
-        return "cpu"  
-    except ValueError:
-        pass
-
-    if inp.isdigit() is False and inp != "cpu":
-        fallback = f"cuda:{inp}" if inp.isdigit() is False and inp != "" else "cuda:0"
-        print(f"[resolve_device] Weird input '{device_input}' → forcing {fallback}")
-        return fallback
-    return "cuda:0" if torch.cuda.is_available() else "cpu"
-    
-# These following settings are for setting each TTS chunks' padding and clipping detections and repair.
-# I don't think you need to adjust these, but if you hear words are being clipped or there's too
-# much silence between the chunks you adjust them here.
-# XTTS
-XTTS_PADDING_SECONDS    = 0.5
-XTTS_CLIPPING_THRESHOLD = 0.95
-XTTS_TARGET_LUFS        = -23.0
-XTTS_TRIM_DB            = -35
-XTTS_MIN_SILENCE        = 500
-XTTS_FRONT_PROTECT      = 100
-XTTS_END_PROTECT        = 800
-XTTS_FRONT_PAD          = 0.0
-XTTS_INTER_PAUSE        = 0.25
-
-
-# Fish Speech
-FISH_PADDING_SECONDS    = 0.5
-FISH_CLIPPING_THRESHOLD = 0.95
-FISH_TARGET_LUFS        = -23.0
-FISH_TRIM_DB            = -40
-FISH_MIN_SILENCE        = 400
-FISH_FRONT_PROTECT      = 80
-FISH_END_PROTECT        = 600
-FISH_FRONT_PAD          = 0.0
-FISH_INTER_PAUSE        = 0.2
-
-# Kokoro
-KOKORO_PADDING_SECONDS    = 0.5
-KOKORO_CLIPPING_THRESHOLD = 0.95
-KOKORO_TARGET_LUFS        = -23.0
-KOKORO_TRIM_DB            = -40
-KOKORO_MIN_SILENCE        = 300
-KOKORO_FRONT_PROTECT      = 250
-KOKORO_END_PROTECT        = 1100
-KOKORO_FRONT_PAD          = 0.15
-KOKORO_INTER_PAUSE        = 0.3
-
-# Kokoro – Voice-specific TARGET_LUFS cheat sheet (paste under your Kokoro settings)
-# → Pick the line that matches your voice and set KOKORO_TARGET_LUFS to that value
-# → Also make sure the final "audio = audio * 0.89" line is disabled for Kokoro
-
-# KOKORO_TARGET_LUFS = -26.0   # am_onyx, af_bella, ef_onyx, ef_bella, ef_adam, ef_emma → hottest voices, use this 95% of the time
-# KOKORO_TARGET_LUFS = -25.0   # am_adam, af_emma → slightly cooler but still modern, safe and loud
-# KOKORO_TARGET_LUFS = -23.0   # old em_* voices only (em_alice, em_john, etc.) → rarely used in 2025
-
-# when a chunk fails for whatever reason in a TTS job, if a chunk fails
-# you can set this to try it again. 3 times is enough, if that doesn't
-# work there is something wrong with that chunk and must be corrected
-# manually on the job.json file in the project directory you created.
-XTTS_AUTO_TRIGGER_JOB_RECOVERY_ATTEMPTS = 3
-FISH_AUTO_TRIGGER_JOB_RECOVERY_ATTEMPTS = 3
-KOKORO_AUTO_TRIGGER_JOB_RECOVERY_ATTEMPTS = 3
-
-# OpenRouter key here. Visit them if you need a key, it's not free FYI
-# https://openrouter.ai/
-OPENROUTER_API_KEY = "sk-or-v1-[your-key-numbers]" 
+```powershell
+git pull origin main
+install.bat
 ```
 
-More screenshots and FAQ coming as I use it more.
+If the portable runtime and tools are already present, `install.bat` verifies the installation and opens the Launcher without downloading them again. Run `install.bat -Force` from a terminal only when you intentionally want to reinstall the dependency bundle.
+
+## Documentation and Help
+
+- [README and feature overview](https://github.com/aivrar/LocalSoundsAPI/blob/main/README.md)
+- [Complete PDF manual](https://github.com/aivrar/LocalSoundsAPI/blob/main/manual/LocalSoundsAPI_Manual.pdf)
+- [Installation chapter](https://github.com/aivrar/LocalSoundsAPI/blob/main/manual/02-installation.md)
+- [Launcher guide](https://github.com/aivrar/LocalSoundsAPI/blob/main/manual/17-launcher.md)
+- [Report a bug](https://github.com/aivrar/LocalSoundsAPI/issues/new?template=bug_report.md)
+
+After the dependency and model downloads are complete, LocalSoundsAPI can run fully offline.
