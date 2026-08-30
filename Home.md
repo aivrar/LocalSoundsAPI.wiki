@@ -39,6 +39,26 @@ You can also double-click **`launcher.bat`** on a fresh clone. It detects missin
 
 The optional `lib.zip` and `triton.zip` files on `v1.0` are troubleshooting packages, not standard installation requirements.
 
+## Manual Installation Fallback
+
+The original manual setup remains supported:
+
+1. Open the [v1.0 dependency bundle](https://github.com/aivrar/LocalSoundsAPI/releases/tag/v1.0).
+2. Download `portable-python-env-v1.7z` and extract it into the LocalSoundsAPI project root. It creates `python/`.
+3. Download `bin.zip` and extract it into the same project root. It creates or populates `bin/`.
+4. Confirm these required files exist:
+
+   ```text
+   python/python.exe
+   bin/ffmpeg/bin/ffmpeg.exe
+   bin/rubberband/rubberband.exe
+   bin/espeak-ng/libespeak-ng.dll
+   ```
+
+5. Double-click `launcher.bat`.
+
+Do not substitute a raw `pip install -r requirements.txt` environment for the provided portable Python bundle; the complete ML and CUDA stack is preassembled in the release asset.
+
 ## Starting LocalSoundsAPI
 
 - **Launcher GUI:** `launcher.bat`
