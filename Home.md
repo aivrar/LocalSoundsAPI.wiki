@@ -1,87 +1,39 @@
-# LocalSoundsAPI Wiki
+# 🎧 LocalSoundsAPI Wiki
 
-LocalSoundsAPI is a fully portable, local AI audio studio for Windows. It includes text-to-speech, voice cloning, transcription, music and sound-effect generation, video production, and a local API.
+**A portable AI audio studio for Windows that runs entirely on your own machine.** Clone voices, narrate scripts, generate music with vocals and sound effects, transcribe, and turn it all into subtitled videos, from a web UI or a local REST API.
 
-## Current Release
+![Kokoro narrating while Stable Audio renders a thunderstorm, side by side](images/hero.gif)
 
-**[LocalSoundsAPI v1.1 - One-Click Installer](https://github.com/aivrar/LocalSoundsAPI/releases/tag/v1.1)**
+> **New in [v1.2](https://github.com/aivrar/LocalSoundsAPI/releases/tag/v1.2):** different engines run **at the same time**, every panel has a **live progress bar** with ETA, and duplicate requests are refused cleanly instead of colliding. See [[Concurrency & Progress|Concurrency-and-Progress]].
 
-The `v1.1` source release adds automatic first-time setup. The portable Python and audio-tool dependency bundle remains on [`v1.0`](https://github.com/aivrar/LocalSoundsAPI/releases/tag/v1.0); the installer finds that compatible bundle automatically.
+## Start here
 
-## One-Click Installation
+1. **[[Installation]]**: double-click `install.bat`; no admin rights or system Python needed.
+2. **[[Getting Started|Getting-Started]]**: your first generation in about five minutes.
+3. **[[Launcher]]**: start servers on each GPU and download models.
 
-### Requirements
+## The engines
 
-- 64-bit Windows 10 or Windows 11
-- About 2.1 GB for the initial dependency download
-- Additional storage for AI models as you install them
-- No administrator rights, system Python, or preinstalled 7-Zip required
+| | Engine | What it does | Listen |
+|---|---|---|---|
+| <img src="images/xtts.png" width="220"> | **[[XTTS-v2 Voice Cloning\|XTTS-Voice-Cloning]]** | Clone any voice from ~10 s of audio, 17 languages, 58 built-in speakers | [▶ sample](samples/xtts-cloned.mp3) |
+| <img src="images/fish.png" width="220"> | **[[Fish Speech\|Fish-Speech]]** | Highest-quality cloning for final takes (slower) | |
+| <img src="images/kokoro.png" width="220"> | **[[Kokoro TTS\|Kokoro-TTS]]** | Tiny and very fast: 54 voices, 9 languages, works on CPU | [▶ sample](samples/kokoro-af_heart.mp3) |
+| <img src="images/stable-audio.png" width="220"> | **[[Stable Audio\|Stable-Audio]]** | Sound effects, ambiences and instrumentals up to 47 s, ranked by CLAP | [▶ sample](samples/stable-audio-thunderstorm.mp3) |
+| <img src="images/ace-step.png" width="220"> | **[[ACE-Step Music\|ACE-Step-Music]]** | Full songs **with sung lyrics** from a style tag + `[verse]`/`[chorus]` | [▶ sample](samples/ace-step-indie-pop.mp3) |
+| <img src="images/upload-transcribe.png" width="220"> | **[[Upload & Transcribe\|Upload-and-Transcribe]]** | Add cloning voices; Whisper transcribes and checks every generated chunk | |
+| <img src="images/video-production.png" width="220"> | **[[Video Production\|Video-Production]]** | Audio + images → subtitled video, 720p to 4K, vertical or transparent | |
+| <img src="images/chatbot.png" width="220"> | **[[Chatbot]]** | Local LLM, LM Studio or OpenRouter writes scripts and lyrics, then sends them to any engine | |
 
-### Setup
+*Every sample was generated with this app, using the settings shown on that engine's page. The cloned samples use a synthetic reference voice.*
 
-1. Clone the repository or download and extract the `v1.1` source archive.
-2. Double-click **`install.bat`**.
-3. Wait while setup downloads, verifies, and extracts the portable environment.
-4. The LocalSoundsAPI Launcher opens automatically.
-5. Download the AI models you want from the Launcher's **Models & Tools** tab, or let each engine download its model on first use.
+## For developers
 
-You can also double-click **`launcher.bat`** on a fresh clone. It detects missing dependencies and starts the one-click installer automatically.
+- **[[API Reference|API-Reference]]**: every UI action is a JSON call. The **API Payload** button on each panel shows the exact request.
+- **[[Concurrency & Progress|Concurrency-and-Progress]]**: `/job_status`, `503 Busy` with `Retry-After`, per-client cancel.
 
-## What the Installer Does
+## Help
 
-- Finds the newest GitHub release containing both required dependency assets
-- Downloads `portable-python-env-v1.7z` and `bin.zip`
-- Verifies the SHA-256 digest GitHub publishes for each asset
-- Resumes interrupted downloads when possible
-- Extracts the portable Python environment into `python/`
-- Installs FFmpeg, RubberBand, and eSpeak-ng under `bin/`
-- Leaves the operating system and system Python untouched
-
-The optional `lib.zip` and `triton.zip` files on `v1.0` are troubleshooting packages, not standard installation requirements.
-
-## Manual Installation Fallback
-
-The original manual setup remains supported:
-
-1. Open the [v1.0 dependency bundle](https://github.com/aivrar/LocalSoundsAPI/releases/tag/v1.0).
-2. Download `portable-python-env-v1.7z` and extract it into the LocalSoundsAPI project root. It creates `python/`.
-3. Download `bin.zip` and extract it into the same project root. It creates or populates `bin/`.
-4. Confirm these required files exist:
-
-   ```text
-   python/python.exe
-   bin/ffmpeg/bin/ffmpeg.exe
-   bin/rubberband/rubberband.exe
-   bin/espeak-ng/libespeak-ng.dll
-   ```
-
-5. Double-click `launcher.bat`.
-
-Do not substitute a raw `pip install -r requirements.txt` environment for the provided portable Python bundle; the complete ML and CUDA stack is preassembled in the release asset.
-
-## Starting LocalSoundsAPI
-
-- **Launcher GUI:** `launcher.bat`
-- **Simple single instance:** `(portable) LocalSoundsAPI-Single.bat`
-- **Multiple command-line instances:** `(portable) LocalSoundsAPI-Multi.bat`
-
-The default single-instance address is [http://127.0.0.1:5006](http://127.0.0.1:5006).
-
-## Updating an Existing Checkout
-
-```powershell
-git pull origin main
-install.bat
-```
-
-If the portable runtime and tools are already present, `install.bat` verifies the installation and opens the Launcher without downloading them again. Run `install.bat -Force` from a terminal only when you intentionally want to reinstall the dependency bundle.
-
-## Documentation and Help
-
-- [README and feature overview](https://github.com/aivrar/LocalSoundsAPI/blob/main/README.md)
-- [Complete PDF manual](https://github.com/aivrar/LocalSoundsAPI/blob/main/manual/LocalSoundsAPI_Manual.pdf)
-- [Installation chapter](https://github.com/aivrar/LocalSoundsAPI/blob/main/manual/02-installation.md)
-- [Launcher guide](https://github.com/aivrar/LocalSoundsAPI/blob/main/manual/17-launcher.md)
-- [Report a bug](https://github.com/aivrar/LocalSoundsAPI/issues/new?template=bug_report.md)
-
-After the dependency and model downloads are complete, LocalSoundsAPI can run fully offline.
+- **[[Troubleshooting & FAQ|Troubleshooting-and-FAQ]]**
+- 📘 [Full PDF manual](https://github.com/aivrar/LocalSoundsAPI/blob/main/manual/LocalSoundsAPI_Manual.pdf)
+- 🐞 [Report a bug](https://github.com/aivrar/LocalSoundsAPI/issues/new?template=bug_report.md) · 💡 [Request a feature](https://github.com/aivrar/LocalSoundsAPI/issues)

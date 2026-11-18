@@ -1,0 +1,1 @@
+[LocalSoundsAPI](https://github.com/aivrar/LocalSoundsAPI) · [Latest release](https://github.com/aivrar/LocalSoundsAPI/releases/latest) · [PDF manual](https://github.com/aivrar/LocalSoundsAPI/blob/main/manual/LocalSoundsAPI_Manual.pdf) · [Issues](https://github.com/aivrar/LocalSoundsAPI/issues) · MIT licensed
