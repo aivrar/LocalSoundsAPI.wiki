@@ -4,7 +4,7 @@
 
 ![Kokoro narrating while Stable Audio renders a thunderstorm, side by side](images/hero.gif)
 
-> **New in [v1.2](https://github.com/aivrar/LocalSoundsAPI/releases/tag/v1.2):** different engines run **at the same time**, every panel has a **live progress bar** with ETA, and duplicate requests are refused cleanly instead of colliding. See [[Concurrency & Progress|Concurrency-and-Progress]].
+> **Latest: [v1.2.1](https://github.com/aivrar/LocalSoundsAPI/releases/tag/v1.2.1).** Different engines run **at the same time**, every panel has a **live progress bar** with ETA, and Fish Speech keeps its models loaded for faster multi-chunk jobs. See [[Concurrency & Progress|Concurrency-and-Progress]].
 
 ## Start here
 
