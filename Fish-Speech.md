@@ -1,11 +1,11 @@
 # Fish Speech
 
-**Fish Speech** (OpenAudio S1-mini) is the engine to reach for when **voice-cloning quality matters most**. Give it a short reference clip **and its transcript**, and it produces very natural, expressive speech in **17 languages**. The trade-off is speed: it's the slowest speech engine in the app.
+**Fish Speech** (OpenAudio S1-mini) is the engine to reach for when **voice-cloning quality matters most**. Give it a short reference clip **and its transcript**, and it produces very natural, expressive, multilingual speech.
 
 ![Fish Speech panel set up with a reference voice](images/fish.png)
 
 > **Use Fish Speech when** you're making final output and want the closest match to the reference voice.
-> **Prefer** [[XTTS|XTTS-Voice-Cloning]] for quicker cloning or [[Kokoro|Kokoro-TTS]] for drafts.
+> [[XTTS|XTTS-Voice-Cloning]] and [[Kokoro|Kokoro-TTS]] are quicker for drafts and previews.
 
 ## Step by step
 
@@ -35,8 +35,8 @@ Each chunk goes through generation → post-processing → (optional) Whisper ve
 
 - The **reference transcript must match the clip** word for word. A wrong transcript is the most common cause of odd results.
 - Clean, dry recordings of **10–20 seconds** work best.
-- Fish takes longer per chunk than Kokoro or XTTS, partly because each chunk starts the Fish Speech tools fresh. **Give it VRAM headroom**: if the card is nearly full (other engines, or another app such as a local LLM), Fish spills into shared memory and slows to a crawl. Unload what you aren't using, or put Fish on its own GPU.
-- Because of the long run times, set a **save path** for long scripts so `##recover##` can resume a job that stops part-way.
+- Fish likes VRAM headroom (about 8 GB). For the best speed, give it a GPU that isn't shared with other loaded engines or apps.
+- For long scripts, set a **save path** so `##recover##` can resume a job that stops part-way.
 
 ## API
 

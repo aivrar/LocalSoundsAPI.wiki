@@ -19,7 +19,7 @@ Can't find your problem? The [PDF manual](https://github.com/aivrar/LocalSoundsA
 | Keeps retrying the same chunk | Lower the Whisper **tolerance** (e.g. 80 → 72) or turn verification off for that job |
 | Echo or room sound | Raise **Clean** (de-reverb) to 80–100 %, or use a drier reference |
 | Harsh "s" sounds | Raise **De-ess** to 30–60 % |
-| Fish Speech crawls (minutes per chunk) | The GPU is out of VRAM and spilling into shared memory. Check `nvidia-smi`, unload other engines or apps on that card (a local LLM counts), or move Fish to another GPU |
+| Generation is much slower than usual | The GPU is probably out of VRAM. Check `nvidia-smi`, then unload engines or close other apps using that card (a local LLM counts), or move the engine to another GPU |
 
 **A long job stopped half-way.** If you used a **save path**, enter the same save path, type `##recover##` as the text, and press Generate. Only the missing chunks are redone. Without a save path there's no `job.json`, so nothing can be recovered.
 
@@ -33,7 +33,6 @@ Can't find your problem? The [PDF manual](https://github.com/aivrar/LocalSoundsA
 
 - **Noisy or thin**: more **steps** (Stable 100+, ACE 60), more variants, and let CLAP pick the best.
 - **Ignores the prompt**: be specific (genre, instruments, mood, tempo), add a **negative prompt**, raise guidance a little, try another seed.
-- **ACE-Step vocals mumble**: keep lyrics short and simple, with `[verse]` / `[chorus]` tags on their own lines.
 
 ## Video
 
@@ -43,7 +42,7 @@ Can't find your problem? The [PDF manual](https://github.com/aivrar/LocalSoundsA
 
 ## Chatbot
 
-- **Local model won't load (`unknown model architecture`)**: the bundled llama.cpp doesn't support that model family yet. Use a widely supported one (Qwen 2.5, Llama 3.x, Mistral, Gemma 2), or run newer models through **LM Studio** and pick the LM Studio backend.
+- **Local model won't load**: check it's a valid `.gguf` and fits in memory (lower GPU layers if not). Very new model families may need a newer llama.cpp; run those in **LM Studio** and pick the LM Studio backend.
 - **LM Studio not connecting**: start LM Studio's local server with a model loaded; check `LMSTUDIO_API_BASE` in `config.py`.
 - **Replies cut off**: raise **Max Tokens** (gear icon) and the context length.
 
@@ -64,7 +63,7 @@ Yes. The server listens on all interfaces, so `http://<your-pc>:5006` works from
 
 | | Kokoro | XTTS-v2 | Fish Speech |
 |---|---|---|---|
-| Speed | ⚡ Very fast | Medium | Slow |
+| Speed | ⚡ Very fast | Fast | Quality first |
 | Voice cloning | – | ✅ | ✅ |
 | Built-in voices | 54 (9 languages) | 58 speakers | – |
 | Languages | 9 | 17 | Multilingual |
