@@ -7,6 +7,8 @@
 > **Use Fish Speech when** you're making final output and want the closest match to the reference voice.
 > [[XTTS|XTTS-Voice-Cloning]] and [[Kokoro|Kokoro-TTS]] are quicker for drafts and previews.
 
+🔊 **Listen:** [Fish Speech cloned-voice sample](samples/fish-cloned.mp3)
+
 ## Step by step
 
 1. **Load the model.** Pick a GPU and click **Load**. The first load downloads OpenAudio S1-mini.

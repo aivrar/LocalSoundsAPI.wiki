@@ -17,7 +17,7 @@
 | | Engine | What it does | Listen |
 |---|---|---|---|
 | <img src="images/xtts.png" width="220"> | **[[XTTS-v2 Voice Cloning\|XTTS-Voice-Cloning]]** | Clone any voice from ~10 s of audio, 17 languages, 58 built-in speakers | [▶ sample](samples/xtts-cloned.mp3) |
-| <img src="images/fish.png" width="220"> | **[[Fish Speech\|Fish-Speech]]** | Highest-quality voice cloning for final takes | |
+| <img src="images/fish.png" width="220"> | **[[Fish Speech\|Fish-Speech]]** | Highest-quality voice cloning for final takes | [▶ sample](samples/fish-cloned.mp3) |
 | <img src="images/kokoro.png" width="220"> | **[[Kokoro TTS\|Kokoro-TTS]]** | Tiny and very fast: 54 voices, 9 languages, works on CPU | [▶ sample](samples/kokoro-af_heart.mp3) |
 | <img src="images/stable-audio.png" width="220"> | **[[Stable Audio\|Stable-Audio]]** | Sound effects, ambiences and instrumentals up to 47 s, ranked by CLAP | [▶ sample](samples/stable-audio-thunderstorm.mp3) |
 | <img src="images/ace-step.png" width="220"> | **[[ACE-Step Music\|ACE-Step-Music]]** | Full songs **with sung lyrics** from a style tag + `[verse]`/`[chorus]` | [▶ sample](samples/ace-step-indie-pop.mp3) |
@@ -25,7 +25,7 @@
 | <img src="images/video-production.png" width="220"> | **[[Video Production\|Video-Production]]** | Audio + images → subtitled video, 720p to 4K, vertical or transparent | |
 | <img src="images/chatbot.png" width="220"> | **[[Chatbot]]** | Local LLM, LM Studio or OpenRouter writes scripts and lyrics, then sends them to any engine | |
 
-*Every sample was generated with this app, using the settings shown on that engine's page. The cloned samples use a synthetic reference voice.*
+*Every sample was generated with this app, using the settings shown on that engine's page. The cloned samples use a synthetic reference voice, and every speech sample passed the app's Whisper verification.*
 
 ## For developers
 
